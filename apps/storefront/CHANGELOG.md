@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Quedó el registro de decisiones de la tarjeta v2 y el filtro v2 en `docs/DECISIONES-DISENO.md`, para leerlo antes de tocar un componente.
+
 ## 2026-11-18
 
 - El catálogo usa la tarjeta v2 de Figma, con estados de stock y foto 1:1; el CMS actual entrega una sola imagen por producto.
