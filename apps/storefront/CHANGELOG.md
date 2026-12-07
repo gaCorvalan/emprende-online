@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- `scripts/verify.sh`, en la raíz del monorepo, corre las pruebas y el build de esta tienda, levanta la preview contra el CMS y guarda tres capturas de 390×844 en `verify-output/`.
+
 ## 2026-11-18
 
 - El catálogo usa la tarjeta v2 de Figma, con estados de stock y foto 1:1; el CMS actual entrega una sola imagen por producto.
