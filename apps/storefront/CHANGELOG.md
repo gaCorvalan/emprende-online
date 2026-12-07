@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- Hay CI en GitHub Actions: npm ci, npm test y npm run build contra el CMS con el seed.
+
 ## 2026-11-18
 
 - El catálogo usa la tarjeta v2 de Figma, con estados de stock y foto 1:1; el CMS actual entrega una sola imagen por producto.
