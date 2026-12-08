@@ -1,2 +1,10 @@
 # Salida local de scripts/verify.sh (logs y capturas).
 verify-output/
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+.tmp/
+.DS_Store
+.astro/

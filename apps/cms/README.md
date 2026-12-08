@@ -13,7 +13,7 @@ Este proyecto es el CMS de la tienda Mini Gonzi. Corre [Strapi](https://strapi.i
 
 ## Qué necesitás
 
-- Node.js 22.19 o más nuevo (hasta 26). El archivo `.nvmrc` pide 22.19. Strapi 5.62 usa undici 8 y no arranca en un Node 22 más viejo.
+- Node.js 22.19 o más nuevo (hasta 26). El archivo `.nvmrc` pide 22.23.4, igual que la raíz y la tienda. Strapi 5.62 usa undici 8 y no arranca en un Node 22 más viejo.
 - npm, el que viene con esa versión de Node.
 
 En local la base es SQLite. No hace falta instalar Postgres ni el driver a mano: `better-sqlite3` 11.3.0 ya está en las dependencias. `pg` queda para producción.
@@ -38,11 +38,15 @@ La primera vez que abrís `/admin`, Strapi te pide crear el usuario administrado
 
 ## Para que la tienda pueda leer
 
-La app pública pide `GET /api/products` y `GET /api/categories` sin token, con `?populate=*`.
+La app pública pide, sin token, lo que arma `src/lib/strapi-loader.ts` en la tienda:
+
+- `GET /api/products` con `populate[image]`, `populate[categories]`, `populate[product_variants]` y `populate[product_sets]`
+- `GET /api/categories` con `populate[image]`, `populate[products]`, `populate[subcategories]`, `populate[category]` y `populate[product_sets]`
+- `GET /api/tienda`
 
 Al arrancar, el CMS le asegura al rol **Public** permiso de solo lectura (`find` y `findOne`) en **Product**, **Category**, **Product variant** y **Product set**, y `find` en **Tienda** (`GET /api/tienda`; es un tipo único y no tiene `findOne`). Si el permiso ya está, no crea otro. Si marcaste algo más a mano, lo deja. No habilita `create`, `update` ni `delete`, y no toca **Promotion**.
 
-`populate=*` pide las relaciones del primer nivel. Strapi las devuelve solo si el rol puede hacer `find` en el tipo relacionado. Sin eso, `product_variants` y `product_sets` no salen en el JSON, aunque el producto o la categoría sí. Por eso la variante y el conjunto entran en esa lectura. `findOne` queda junto a `find` para leer un ítem por id.
+Esas claves piden las relaciones del primer nivel (`populate[clave]=true`, no `populate=*`). Strapi las devuelve solo si el rol puede hacer `find` en el tipo relacionado. Sin eso, `product_variants` y `product_sets` no salen en el JSON, aunque el producto o la categoría sí. Por eso la variante y el conjunto entran en esa lectura. `findOne` queda junto a `find` para leer un ítem por id.
 
 No hace falta entrar a **Settings → Users & Permissions plugin → Roles → Public** para marcarlos.
 
@@ -60,8 +64,9 @@ Cloudinary (`CLOUDINARY_NAME`, `CLOUDINARY_KEY`, `CLOUDINARY_SECRET`) es el luga
 
 La tienda en [`apps/storefront`](../storefront/README.md) usa la variable `STRAPI_URL` (si no está, usa `http://localhost:1337`). Al construir el sitio, `src/lib/strapi-loader.ts` hace:
 
-- `GET {STRAPI_URL}/api/products?populate=*`
-- `GET {STRAPI_URL}/api/categories?populate=*`
+- `GET {STRAPI_URL}/api/products` con `populate` de `image`, `categories`, `product_variants` y `product_sets`
+- `GET {STRAPI_URL}/api/categories` con `populate` de `image`, `products`, `subcategories`, `category` y `product_sets`
+- `GET {STRAPI_URL}/api/tienda`
 
 Esos datos alimentan las colecciones de Astro (productos y categorías). Por eso este CMS tiene que estar corriendo. El permiso de lectura del rol Public se aplica solo al arrancar, como dice la sección anterior. Las imágenes salen de Cloudinary si configuraste la cuenta, o de `public/uploads` si no.
 
@@ -83,7 +88,7 @@ Cuando el log dice que el servidor está en `http://localhost:1337`, en otra ter
 npm run seed
 ```
 
-Eso publica 2 categorías y 4 productos de ejemplo, con variantes. Uno no tiene imagen. El body de algodón tiene varios talles y colores: una combinación queda en 1 (última unidad) y otra en 0. El gorrito es "Talle único". La manta tiene todas las variantes en 0. El body bordado es pieza única, con una sola variante y stock 1. También publica la Tienda: nombre "Mini Gonzi", texto de envío "A coordinar", moneda "ARS" y el WhatsApp vacío. Si lo corrés de nuevo, no duplica. La lectura pública ya quedó hecha al arrancar; el seed no toca permisos. La primera vez, si todavía no creaste el administrador, el script lo crea y te muestra el email y la clave. Quedan en `.tmp/seed-admin.json`. Si el administrador ya existía, poné `SEED_ADMIN_EMAIL` y `SEED_ADMIN_PASSWORD` en el `.env`.
+Eso publica 2 categorías y 4 productos de ejemplo, con variantes. La manta y el body bordado quedan sin foto. El body de algodón tiene varios talles y colores: una combinación queda en 1 (última unidad) y otra en 0. El gorrito es "Talle único". La manta tiene todas las variantes en 0. El body bordado es pieza única, con una sola variante y stock 1. También publica la Tienda: nombre "Mini Gonzi", texto de envío "A coordinar", moneda "ARS" y el WhatsApp vacío. Si lo corrés de nuevo, no duplica. La lectura pública ya quedó hecha al arrancar; el seed no toca permisos. La primera vez, si todavía no creaste el administrador, el script lo crea y te muestra el email y la clave. Quedan en `.tmp/seed-admin.json`. Si el administrador ya existía, poné `SEED_ADMIN_EMAIL` y `SEED_ADMIN_PASSWORD` en el `.env`.
 
 En otra terminal, desde la raíz del monorepo, levantá la tienda en [`apps/storefront`](../storefront/README.md):
 
