@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- `scripts/verify.sh`, en la raíz del monorepo, arranca este CMS con una base SQLite nueva, corre el seed y apaga el proceso al salir.
 - Se ordenó la documentación: la tienda no pide `populate=*` (pide las relaciones por nombre y `/api/tienda`) y `.nvmrc` pasa a 22.23.4.
 - El producto tiene `pieza_unica` (por defecto no). Cada variante es una fila de talle y color: `stock_quantity` es obligatorio, entero, mínimo 0 y por defecto 0, y `color_hex` es opcional (`#RRGGBB`). "Última unidad" no se guarda: la tienda la muestra cuando el stock es 1. El seed deja un ejemplo de cada caso.
 - Hay un tipo único Tienda (`nombre`, `whatsapp`, `texto_envio`, `moneda`). `GET /api/tienda` es público y el seed lo deja en Mini Gonzi, con el WhatsApp vacío.

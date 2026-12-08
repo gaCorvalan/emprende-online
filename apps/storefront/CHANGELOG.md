@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- `scripts/verify.sh`, en la raíz del monorepo, corre las pruebas y el build de esta tienda, levanta la preview contra el CMS y guarda tres capturas de 390×844 en `verify-output/`.
 - El README y la doc del content layer nombran los filtros `precio` y `stock=1` de la URL, los 81 tests, y el diagrama apunta a `apps/cms`. `docs/COMPLETE_SPECIFICATIONS.md` avisa que es una spec histórica.
 
 ## 2026-11-18
