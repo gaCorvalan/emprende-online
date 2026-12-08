@@ -12,7 +12,13 @@ Monorepo. No hay un workspace de npm en la raíz: cada app tiene su `package.jso
 
 ## Antes de dar un cambio por hecho
 
-Corré `scripts/verify.sh` desde la raíz. Ese archivo lo agrega un PR en paralelo. Hasta que esté en la rama, probá como dicen los README.
+Corré `scripts/verify.sh` desde la raíz, con el Node del `.nvmrc`. Eso prueba que el cambio funciona:
+
+- `scripts/verify.sh --skip-screens` corre pruebas, build y preview, sin abrir el navegador.
+- `scripts/verify.sh --only cms` prueba solo el CMS.
+- `scripts/verify.sh --only storefront` prueba solo la tienda. El CMS tiene que estar respondiendo.
+
+El detalle está en [.cursor/skills/verify/SKILL.md](.cursor/skills/verify/SKILL.md).
 
 ## PRs
 
@@ -34,11 +40,10 @@ No subas secretos, claves, tokens ni teléfonos. No hagas merge, no despliegues 
 
 | Regla | Qué la hace cumplir hoy |
 | --- | --- |
-| Correr `scripts/verify.sh` antes de cerrar | solo esta regla |
+| Probar el cambio con `scripts/verify.sh` (`--skip-screens`, `--only cms`, `--only storefront`) | `scripts/verify.sh` |
 | PRs chicos, con una línea en el CHANGELOG | solo esta regla |
 | CMS y tienda en 2 PRs, el CMS primero | solo esta regla |
 | Leer el registro y los nodos de Figma con el MCP | solo esta regla |
 | No subir secretos, claves, tokens ni teléfonos | solo esta regla |
 | No hacer merge, no desplegar, no borrar ramas | solo esta regla |
-
-Hoy `scripts/verify.sh` y `.github/workflows/ci.yml` no están en esta rama (los agregan otros PRs), así que ninguna de estas reglas corre sola.
+| CI | pendiente: no está en main (PR #3) |
