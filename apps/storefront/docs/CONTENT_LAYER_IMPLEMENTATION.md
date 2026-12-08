@@ -31,11 +31,13 @@ El HTML ya trae el catálogo. Estas funciones no vuelven a pedir nada:
 | `src/lib/stock.ts` | Stock total, estado (pieza única, última unidad, sin stock, disponible), precio de la variante y el peso en pesos. |
 | `src/lib/catalog.ts` | Etiqueta y precio de la tarjeta, y el corte de a 24 prendas. |
 | `src/lib/prenda.ts` | Talle, color, cantidad y precio de la ficha. |
-| `src/lib/filters.ts` | Búsqueda, filtros (categoría, talle, color) y orden. La elección queda en la URL. |
+| `src/lib/filters.ts` | Búsqueda y filtros. La elección queda en la URL: `q`, `categoria`, `talle`, `color`, `precio`, `stock=1` y `orden`. |
 | `src/lib/carrito.ts` | Carrito en `localStorage`, clave `carrito:v1`. El tope de cada línea es el stock de la variante al agregarla. |
 | `src/lib/whatsapp.ts` | Texto del pedido (subtotal por línea) y el link `wa.me`. No vacía el carrito. |
 
 El número de WhatsApp no está en este repo. Se carga en el CMS, en el tipo único Tienda.
+
+`npm test` corre 81 pruebas de esas reglas, en `src/lib/*.test.ts`.
 
 ## Para ver un cambio del CMS
 
@@ -43,7 +45,7 @@ Stock, precios, fotos y el número de WhatsApp quedan escritos en el HTML del bu
 
 ```mermaid
 flowchart TD
-  cms["Strapi 5 · gonzi-store-cms"]
+  cms["Strapi 5 · apps/cms"]
   loader["Loader de Astro en el build · strapi-loader.ts"]
   productos["products-seo · categorías y product_variants"]
   categorias["categories"]
