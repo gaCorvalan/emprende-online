@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    paths:
+      - 'apps/storefront/**'
+      - 'apps/cms/**'
+      - 'scripts/verify.sh'
+      - '.nvmrc'
+      - '.github/workflows/ci.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'apps/storefront/**'
+      - 'apps/cms/**'
+      - 'scripts/verify.sh'
+      - '.nvmrc'
+      - '.github/workflows/ci.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: |
+            apps/cms/package-lock.json
+            apps/storefront/package-lock.json
+
+      - name: scripts/verify.sh --skip-screens
+        run: scripts/verify.sh --skip-screens

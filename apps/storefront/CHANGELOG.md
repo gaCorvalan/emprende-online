@@ -1,7 +1,12 @@
 # Changelog
 
+## 2026-12-08
+
+- CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
+
 ## 2026-12-07
 
+- Hay CI en GitHub Actions: npm ci, npm test y npm run build contra el CMS con el seed.
 - Quedó el registro de decisiones de la tarjeta v2 y el filtro v2 en `docs/DECISIONES-DISENO.md`, para leerlo antes de tocar un componente.
 - `scripts/verify.sh`, en la raíz del monorepo, corre las pruebas y el build de esta tienda, levanta la preview contra el CMS y guarda tres capturas de 390×844 en `verify-output/`.
 - El README y la doc del content layer nombran los filtros `precio` y `stock=1` de la URL, los 81 tests, y el diagrama apunta a `apps/cms`. `docs/COMPLETE_SPECIFICATIONS.md` avisa que es una spec histórica.

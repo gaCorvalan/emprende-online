@@ -46,4 +46,4 @@ No subas secretos, claves, tokens ni teléfonos. No hagas merge, no despliegues 
 | Leer el registro y los nodos de Figma con el MCP | solo esta regla |
 | No subir secretos, claves, tokens ni teléfonos | solo esta regla |
 | No hacer merge, no desplegar, no borrar ramas | solo esta regla |
-| CI | pendiente: no está en main (PR #3) |
+| CI | en cada pull request y en cada push a main corre `scripts/verify.sh --skip-screens` |
