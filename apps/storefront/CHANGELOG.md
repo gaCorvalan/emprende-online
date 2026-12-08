@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07
+
+- El README y la doc del content layer nombran los filtros `precio` y `stock=1` de la URL, los 81 tests, y el diagrama apunta a `apps/cms`. `docs/COMPLETE_SPECIFICATIONS.md` avisa que es una spec histórica.
+
 ## 2026-11-18
 
 - El catálogo usa la tarjeta v2 de Figma, con estados de stock y foto 1:1; el CMS actual entrega una sola imagen por producto.

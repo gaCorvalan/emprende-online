@@ -11,7 +11,7 @@ No hay dependencias compartidas ni un workspace de npm en la raíz: cada aplicac
 
 ## Requisitos
 
-Node.js 22.23.4 o más nuevo, compatible con ambas aplicaciones. Cada app también conserva su propio `.nvmrc`.
+Node.js 22.23.4 o más nuevo, compatible con ambas aplicaciones. Cada app también conserva su propio `.nvmrc` (22.23.4). Los pasos de abajo usan esa versión: `nvm use` lee el `.nvmrc`.
 
 ## Desarrollo local
 
@@ -55,4 +55,4 @@ Los despliegues deben configurarse por separado desde sus respectivas carpetas. 
 
 ## Historial
 
-Se conservaron los historiales de ambos repositorios al trasladar sus archivos a `apps/storefront` y `apps/cms`. Los hashes de los commits cambian porque las rutas se reescribieron. Los repositorios originales de GitHub no se modificaron.
+Se conservaron los historiales de ambos repositorios al trasladar sus archivos a `apps/storefront` y `apps/cms`. Los hashes de los commits cambian porque las rutas se reescribieron. Las ramas `archive/cms/*` y `archive/storefront/*` son las de esos repos viejos, con esos hashes reescritos. `gonzi-store-cms` y `mi-emprendimiento` quedan archivados como historia. Los repositorios originales de GitHub no se modificaron.

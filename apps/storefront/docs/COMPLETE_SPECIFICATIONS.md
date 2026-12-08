@@ -1,3 +1,5 @@
+> **Aviso (7/12/2026).** Esta spec es histórica y está desactualizada. Habla de `populate=*`, `PUBLIC_WHATSAPP_NUMBER` y `PUBLIC_STRAPI_URL`, que ya no se usan. El WhatsApp sale del CMS, del tipo único Tienda. El resto de este archivo se dejó como estaba.
+
 # Mini Gonzi - Especificación Completa del Proyecto Ecommerce
 
 ## 🎯 Vision del Producto
