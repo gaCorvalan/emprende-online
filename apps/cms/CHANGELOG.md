@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
 - Hay CI en GitHub Actions: npm ci y npm run build.
 - Quedó el registro de decisiones de la tarjeta v2 y el filtro v2 en `docs/DECISIONES-DISENO.md`, para leerlo antes de tocar un componente.
 - `scripts/verify.sh`, en la raíz del monorepo, arranca este CMS con una base SQLite nueva, corre el seed y apaga el proceso al salir.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-08
+
+- CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
+
 ## 2026-12-07
 
 - Hay CI en GitHub Actions: npm ci, npm test y npm run build contra el CMS con el seed.

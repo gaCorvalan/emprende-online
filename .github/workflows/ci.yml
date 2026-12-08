@@ -5,6 +5,8 @@ on:
     paths:
       - 'apps/storefront/**'
       - 'apps/cms/**'
+      - 'scripts/verify.sh'
+      - '.nvmrc'
       - '.github/workflows/ci.yml'
   push:
     branches:
@@ -12,6 +14,8 @@ on:
     paths:
       - 'apps/storefront/**'
       - 'apps/cms/**'
+      - 'scripts/verify.sh'
+      - '.nvmrc'
       - '.github/workflows/ci.yml'
 
 concurrency:
@@ -20,34 +24,10 @@ concurrency:
 
 permissions:
   contents: read
-  pull-requests: read
 
 jobs:
-  changes:
-    name: paths
-    runs-on: ubuntu-latest
-    outputs:
-      storefront: ${{ steps.filter.outputs.storefront }}
-      cms: ${{ steps.filter.outputs.cms }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - uses: dorny/paths-filter@v4
-        id: filter
-        with:
-          filters: |
-            storefront:
-              - 'apps/storefront/**'
-              - '.github/workflows/ci.yml'
-            cms:
-              - 'apps/cms/**'
-              - '.github/workflows/ci.yml'
-
-  storefront:
-    name: storefront
-    needs: changes
-    if: needs.changes.outputs.storefront == 'true'
+  verify:
+    name: verify
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -57,89 +37,9 @@ jobs:
         with:
           node-version-file: .nvmrc
           cache: npm
-          cache-dependency-path: apps/storefront/package-lock.json
+          cache-dependency-path: |
+            apps/cms/package-lock.json
+            apps/storefront/package-lock.json
 
-      - name: npm ci
-        working-directory: apps/storefront
-        run: npm ci
-
-      - name: npm test
-        working-directory: apps/storefront
-        run: npm test
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-
-      - name: npm ci (cms)
-        working-directory: apps/cms
-        run: npm ci
-
-      # No hay fixtures ni modo offline: el loader falla si el CMS no responde.
-      # El build de la tienda usa el CMS de esta revisión, con el seed.
-      - name: npm run build
-        run: |
-          set -euo pipefail
-          cd "$GITHUB_WORKSPACE/apps/cms"
-          cp .env.example .env
-          env -u CI npm run develop >"$RUNNER_TEMP/strapi.log" 2>&1 &
-          pid=$!
-          cleanup() {
-            status=$?
-            if kill -0 "$pid" 2>/dev/null; then
-              kill "$pid" 2>/dev/null || true
-              wait "$pid" 2>/dev/null || true
-            fi
-            exit "$status"
-          }
-          trap cleanup EXIT
-
-          ready=0
-          for _ in $(seq 1 180); do
-            if curl -fsS -o /dev/null http://127.0.0.1:1337/_health; then
-              ready=1
-              break
-            fi
-            if ! kill -0 "$pid" 2>/dev/null; then
-              echo "El CMS se detuvo antes de responder."
-              cat "$RUNNER_TEMP/strapi.log"
-              exit 1
-            fi
-            sleep 5
-          done
-          if [ "$ready" -ne 1 ]; then
-            echo "El CMS no respondió en 15 minutos."
-            cat "$RUNNER_TEMP/strapi.log"
-            exit 1
-          fi
-
-          npm run seed
-          cd "$GITHUB_WORKSPACE/apps/storefront"
-          STRAPI_URL=http://127.0.0.1:1337 npm run build
-
-  cms:
-    name: cms
-    needs: changes
-    if: needs.changes.outputs.cms == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-          cache-dependency-path: apps/cms/package-lock.json
-
-      - name: npm ci
-        working-directory: apps/cms
-        run: npm ci
-
-      - name: npm run build
-        working-directory: apps/cms
-        run: |
-          cp .env.example .env
-          npm run build
+      - name: scripts/verify.sh --skip-screens
+        run: scripts/verify.sh --skip-screens
