@@ -40,7 +40,12 @@ const resumen = description?.trim() || nombreTienda
       ]}
       style={catalogo ? '--color-acento: #A3441C;' : undefined}
     >
-      <div class:list={['contenedor flex items-center justify-between', catalogo ? 'min-h-[56px]' : 'min-h-comodo']}>
+      <div
+        class:list={[
+          'mx-auto flex w-full max-w-[72rem] items-center justify-between',
+          catalogo ? 'min-h-[56px] pl-4 pr-2' : 'contenedor min-h-comodo',
+        ]}
+      >
         <a href="/" class="texto-titulo inline-flex min-h-minimo items-center text-texto no-underline">
           {nombreTienda}
         </a>

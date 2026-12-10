@@ -83,6 +83,8 @@ export function initCatalogo(): void {
 
   const datos = document.getElementById('catalogo-datos')
   const input = root.querySelector<HTMLInputElement>('[data-buscar]')
+  const searchBox = root.querySelector<HTMLElement>('[data-buscar-caja]')
+  const clearSearch = root.querySelector<HTMLButtonElement>('[data-buscar-borrar]')
   const server = root.querySelector<HTMLElement>('[data-servidor]')
   const client = root.querySelector<HTMLElement>('[data-cliente]')
   const shortcuts = root.querySelector<HTMLElement>('[data-atajos]')
@@ -105,7 +107,7 @@ export function initCatalogo(): void {
   const template = root.querySelector<HTMLTemplateElement>('[data-tarjetas]')
 
   if (
-    !datos?.textContent || !input || !server || !client || !shortcuts || !chips || !chipList
+    !datos?.textContent || !input || !searchBox || !clearSearch || !server || !client || !shortcuts || !chips || !chipList
     || !count || !showing || !gridWrap || !grid || !empty || !emptyTitle || !emptyHelp
     || !openButton || !filterBadge || !panel || !dialog || !options || !applyButton
     || !closeButton || !template
@@ -221,7 +223,17 @@ export function initCatalogo(): void {
     chips.hidden = false
   }
 
+  function syncSearchChrome(): void {
+    const filled = input.value.length > 0
+    clearSearch.hidden = !filled
+    searchBox.classList.toggle('border', filled)
+    searchBox.classList.toggle('border-borde-control', filled)
+    searchBox.classList.toggle('pr-0.5', filled)
+    searchBox.classList.toggle('pr-3', !filled)
+  }
+
   function render(query: CatalogQuery): void {
+    syncSearchChrome()
     updateFilterBadge(query)
     shortcuts.hidden = isCatalogQueryActive(query) || categories.length === 0
 
@@ -248,7 +260,7 @@ export function initCatalogo(): void {
       emptyTitle.textContent = query.q.trim()
         ? `No encontramos “${query.q.trim()}”`
         : 'No encontramos prendas con esos filtros'
-      emptyHelp.textContent = 'Probá con otro nombre o sacá algún filtro (tocá la X o “Limpiar”). También podés mirar todo el catálogo.'
+      emptyHelp.textContent = 'Probá con otro nombre o sacá algún filtro (tocá la ✕ o “Limpiar”). También podés mirar todo el catálogo.'
       empty.hidden = false
       return
     }
@@ -661,6 +673,16 @@ export function initCatalogo(): void {
     writeQuery(query, 'search')
     render(parseCatalogQuery(location.search))
     if (!panel.hidden) updateCount()
+  })
+
+  clearSearch.addEventListener('mousedown', (event) => {
+    event.preventDefault()
+  })
+
+  clearSearch.addEventListener('click', () => {
+    input.value = ''
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    input.focus()
   })
 
   openButton.addEventListener('click', () => {
