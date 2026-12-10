@@ -62,14 +62,16 @@ const nombreTienda = tienda?.nombre.trim() || 'Tienda'
 const textoEnvio = tienda?.texto_envio.trim() || 'A coordinar'
 const titulo = `${product.name} · ${nombreTienda}`
 
-const imageUrl =
-  product.image?.formats?.large?.url
-  ?? product.image?.formats?.medium?.url
-  ?? product.image?.formats?.small?.url
-  ?? product.image?.url
-
-const photos = imageUrl ? [imageUrl] : []
-const photoAlt = product.image?.alternativeText?.trim() || ''
+const photos = product.image.flatMap((image) => {
+  const url =
+    image.formats?.large?.url
+    ?? image.formats?.medium?.url
+    ?? image.formats?.small?.url
+    ?? image.url
+  return url ? [url] : []
+})
+const imageUrl = photos[0]
+const photoAlt = product.image.find((image) => image.alternativeText?.trim())?.alternativeText?.trim() || ''
 
 const description = `${product.name} - ${product.description || 'Producto de calidad en nuestra tienda'}`
 
@@ -154,12 +156,12 @@ const jsonLd = {
     {photos.length > 1 && (
       <div>
         <div class="flex snap-x snap-mandatory overflow-x-auto rounded-grande" data-galeria>
-          {photos.map((src, index) => (
+          {photos.map((src) => (
             <img
               src={src}
               alt={photoAlt}
               class="aspect-square w-full shrink-0 snap-start bg-superficie-hundida object-cover"
-              loading={index === 0 ? 'eager' : 'lazy'}
+              loading="eager"
             />
           ))}
         </div>

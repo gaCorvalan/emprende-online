@@ -30,8 +30,8 @@ const productSchema = z.object({
   updatedAt: z.string(),
   publishedAt: z.string(),
   
-  // Relaciones populadas (estructura directa en Strapi v5)
-  image: z.object({
+  // Lista de fotos en el orden del CMS. Sin foto es [].
+  image: z.array(z.object({
     id: z.number(),
     documentId: z.string(),
     name: z.string(),
@@ -119,7 +119,7 @@ const productSchema = z.object({
     createdAt: z.string(),
     updatedAt: z.string(),
     publishedAt: z.string()
-  }).nullable(),
+  })),
   
   categories: z.array(z.object({
     id: z.number(),

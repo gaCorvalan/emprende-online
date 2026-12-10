@@ -1,6 +1,7 @@
 ---
 import type { Product } from '../content.config'
 import { cardView } from '../lib/catalog'
+import { photoCounter, photoLabel, showsIndicators } from '../lib/carrusel'
 
 interface Props {
   product: Product
@@ -9,13 +10,17 @@ interface Props {
 const { product } = Astro.props
 const view = cardView(product)
 
-const imageUrl =
-  product.image?.formats?.small?.url
-  || product.image?.formats?.medium?.url
-  || product.image?.formats?.thumbnail?.url
-  || product.image?.url
+const photos = product.image.flatMap((image) => {
+  const url =
+    image.formats?.small?.url
+    || image.formats?.medium?.url
+    || image.formats?.thumbnail?.url
+    || image.url
+  if (!url) return []
+  return [{ url, alt: image.alternativeText?.trim() || product.name }]
+})
 
-const imageAlt = product.image?.alternativeText?.trim() || product.name
+const showIndicators = showsIndicators(photos.length)
 const statusText =
   view.label === 'PIEZA ÚNICA' ? 'Pieza única'
   : view.label === 'ÚLTIMA UNIDAD' ? 'Última unidad'
@@ -29,25 +34,61 @@ const statusDotClass =
   view.label === 'ÚLTIMA UNIDAD' ? 'bg-aviso'
   : view.label === 'SIN STOCK' ? 'bg-error'
   : 'bg-texto'
+const faded = view.label === 'SIN STOCK'
 ---
 
-<a href={`/productos/${product.slug}`} class="flex h-full flex-col no-underline">
+<a href={`/productos/${product.slug}`} class="flex h-full flex-col no-underline" draggable="false">
   <div
     class="relative aspect-square overflow-hidden rounded-chico bg-superficie-hundida"
-    role={imageUrl ? 'group' : undefined}
-    aria-label={imageUrl ? 'Foto 1 de 1' : undefined}
+    style="touch-action: pan-y"
+    data-carrusel
+    data-total={photos.length}
+    data-indice="0"
+    role={photos.length > 0 ? 'group' : undefined}
+    aria-label={photoLabel(photos.length, 0) ?? undefined}
   >
-    {imageUrl && (
-      <img
-        src={imageUrl}
-        alt={imageAlt}
-        class:list={[
-          'h-full w-full object-cover',
-          view.label === 'SIN STOCK' && 'opacity-45',
-        ]}
-        loading="lazy"
-        decoding="async"
-      />
+    {photos.length > 0 && (
+      <div class="flex h-full w-full transition-transform duration-250 ease-out" data-pista>
+        {photos.map((photo, index) => (
+          <img
+            src={photo.url}
+            alt=""
+            class:list={[
+              'h-full w-full shrink-0 object-cover',
+              faded && 'opacity-55',
+            ]}
+            draggable="false"
+            loading="lazy"
+            decoding="async"
+          />
+        ))}
+      </div>
+    )}
+    {showIndicators && (
+      <>
+        <p
+          class="pointer-events-none absolute top-2 right-2 rounded-pastilla bg-superficie px-[6px] py-[2px] font-texto text-[11px] leading-[14px] font-semibold tracking-[0.11px] text-texto"
+          data-contador
+          aria-hidden="true"
+        >
+          {photoCounter(photos.length, 0)}
+        </p>
+        <div
+          class="pointer-events-none absolute bottom-2 left-1/2 flex h-[14px] -translate-x-1/2 items-center gap-1 rounded-pastilla bg-superficie px-[6px]"
+          data-puntos
+          aria-hidden="true"
+        >
+          {photos.map((_, index) => (
+            <span
+              data-punto
+              class:list={[
+                'shrink-0 rounded-full',
+                index === 0 ? 'h-[6px] w-[14px] bg-texto' : 'size-[6px] bg-black/30',
+              ]}
+            ></span>
+          ))}
+        </div>
+      </>
     )}
   </div>
   <div class="flex w-full flex-col gap-1 overflow-hidden pt-3">
@@ -72,3 +113,8 @@ const statusDotClass =
     </div>
   </div>
 </a>
+
+<script>
+  import { initCarruselTarjeta } from '../scripts/carrusel-tarjeta.ts'
+  initCarruselTarjeta()
+</script>
