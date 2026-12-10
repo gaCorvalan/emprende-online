@@ -37,7 +37,7 @@ El HTML ya trae el catálogo. Estas funciones no vuelven a pedir nada:
 
 El número de WhatsApp no está en este repo. Se carga en el CMS, en el tipo único Tienda.
 
-`npm test` corre 81 pruebas de esas reglas, en `src/lib/*.test.ts`.
+`npm test` corre 82 pruebas de esas reglas, en `src/lib/*.test.ts`.
 
 ## Para ver un cambio del CMS
 

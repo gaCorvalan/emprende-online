@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- El filtro iguala a Figma la muestra de color (31 px), el nombre elegido, las pastillas de talle, el precio único, el borde de Limpiar y el ícono de los chips.
+
 ## 2026-12-08
 
 - CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.

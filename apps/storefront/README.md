@@ -92,7 +92,7 @@ SITE_URL=https://minigonzi.com.ar npm run build
 - El build baja productos, categorías y la Tienda.
 - El encabezado muestra el nombre de la Tienda y el carrito, con la cantidad de prendas. El texto de envío de la ficha y de `/carrito` sale de la Tienda (por defecto, «A coordinar»).
 - `/carrito` lista el pedido, deja cambiar cantidades y quitar. Si hay más de una unidad, el precio grande es el subtotal de la línea y abajo dice cuánto sale cada una. «Pedir por WhatsApp» abre el mensaje con el número de la Tienda (el del tipo único en el CMS, no uno del repo). Si ese número está vacío o no es válido, el botón queda deshabilitado. El carrito no se vacía al abrir WhatsApp. El stock del carrito es el de la variante al agregarla; no se vuelve a consultar.
-- `npm test` corre 81 pruebas. Cubren el stock, el precio en pesos (`src/lib/stock.ts`), la búsqueda y los filtros (`src/lib/filters.ts`), la ficha (`src/lib/prenda.ts`), el carrito (`src/lib/carrito.ts`) y el mensaje de WhatsApp (`src/lib/whatsapp.ts`).
+- `npm test` corre 82 pruebas. Cubren el stock, el precio en pesos (`src/lib/stock.ts`), la búsqueda y los filtros (`src/lib/filters.ts`), la ficha (`src/lib/prenda.ts`), el carrito (`src/lib/carrito.ts`) y el mensaje de WhatsApp (`src/lib/whatsapp.ts`).
 
 ## Qué falta
 

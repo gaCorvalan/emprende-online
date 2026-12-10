@@ -46,8 +46,10 @@ const SECTION_OPEN = 'flex flex-col items-start'
 const SECTION_CLOSED = 'hidden'
 const CHECK_ON = 'flex size-6 shrink-0 items-center justify-center rounded-chico bg-acento text-acento-texto'
 const CHECK_OFF = 'size-6 shrink-0 rounded-chico border-2 border-borde-control bg-superficie'
-const PILL_ON = 'inline-flex h-11 shrink-0 items-center justify-center rounded-medio border-2 border-acento bg-acento px-4 texto-etiqueta text-acento-texto'
-const PILL_OFF = 'inline-flex h-11 shrink-0 items-center justify-center rounded-medio border border-borde-control bg-superficie px-4 texto-etiqueta text-texto'
+const PRICE_PILL_ON = 'inline-flex h-11 shrink-0 items-center justify-center rounded-medio border-2 border-acento bg-acento px-4 texto-etiqueta text-acento-texto'
+const PRICE_PILL_OFF = 'inline-flex h-11 shrink-0 items-center justify-center rounded-medio border border-borde-control bg-superficie px-4 texto-etiqueta text-texto'
+const SIZE_PILL_ON = 'inline-flex h-comodo w-[72px] shrink-0 items-center justify-center rounded-medio border-2 border-acento bg-acento whitespace-nowrap texto-etiqueta text-acento-texto'
+const SIZE_PILL_OFF = 'inline-flex h-comodo w-[72px] shrink-0 items-center justify-center rounded-medio border border-borde-control bg-superficie whitespace-nowrap texto-etiqueta text-texto'
 
 function ordenLabel(orden: CatalogSort): string {
   return ORDENES.find((entry) => entry.id === orden)?.label ?? 'Más nuevos'
@@ -191,16 +193,21 @@ export function initCatalogo(): void {
     for (const entry of entries) {
       const button = document.createElement('button')
       button.type = 'button'
-      button.className = 'inline-flex h-11 shrink-0 items-center gap-2 rounded-pastilla bg-acento-suave px-4 texto-etiqueta text-texto'
+      button.className = 'inline-flex h-11 shrink-0 items-center rounded-pastilla bg-acento-suave pl-4 pr-1 texto-etiqueta text-texto'
       button.dataset.chip = entry.tipo
       button.dataset.valor = entry.valor
       button.setAttribute('aria-label', `Quitar ${entry.label}`)
       const name = document.createElement('span')
       name.textContent = entry.label
       const mark = document.createElement('span')
+      mark.className = 'inline-flex size-11 shrink-0 items-center justify-center'
       mark.setAttribute('aria-hidden', 'true')
-      mark.className = 'text-texto'
-      mark.textContent = '×'
+      const icon = document.createElement('img')
+      icon.src = '/filtro-v2/quitar.svg'
+      icon.width = 16
+      icon.height = 16
+      icon.alt = ''
+      mark.append(icon)
       button.append(name, mark)
       chipList.append(button)
     }
@@ -408,14 +415,16 @@ export function initCatalogo(): void {
       appendSection(
         'talle',
         'Talle / edad',
-        selected.length > 0 ? selected.join(' · ') : 'Todas las edades',
+        selected.length > 0
+          ? `${selected.join(' · ')} · depende de cada prenda`
+          : 'depende de cada prenda',
         () => {
           const body = document.createElement('div')
           body.className = 'flex w-full gap-2 overflow-x-auto pt-3 pb-4'
           for (const size of facets.talles) {
             const chosen = selected.includes(size)
             const button = choiceButton(size, 'talle', size, chosen)
-            button.className = chosen ? PILL_ON : PILL_OFF
+            button.className = chosen ? SIZE_PILL_ON : SIZE_PILL_OFF
             button.setAttribute('role', 'checkbox')
             button.setAttribute('aria-checked', String(chosen))
             body.append(button)
@@ -444,23 +453,27 @@ export function initCatalogo(): void {
             button.setAttribute('aria-pressed', String(chosen))
             button.setAttribute('aria-label', `${color.name}${chosen ? ', seleccionado' : ''}`)
 
-            const ring = document.createElement('span')
-            ring.className = chosen
-              ? 'flex size-[52px] items-center justify-center rounded-pastilla border-2 border-texto'
-              : 'flex size-[52px] items-center justify-center rounded-pastilla border-2 border-transparent'
             const swatch = document.createElement('span')
-            swatch.className = 'size-12 rounded-pastilla border border-borde-control'
+            swatch.className = 'relative block size-comodo shrink-0'
+            swatch.setAttribute('aria-hidden', 'true')
+            if (chosen) {
+              const ring = document.createElement('span')
+              ring.className = 'absolute inset-0 rounded-pastilla border-2 border-acento'
+              swatch.append(ring)
+            }
+            const dot = document.createElement('span')
+            dot.className = 'absolute top-1/2 left-1/2 size-[31px] -translate-x-1/2 -translate-y-1/2 rounded-pastilla border border-borde'
             const hex = safeHex(color.hex)
-            if (hex) swatch.style.backgroundColor = hex
-            else swatch.classList.add('bg-superficie-hundida')
-            ring.append(swatch)
+            if (hex) dot.style.backgroundColor = hex
+            else dot.classList.add('bg-superficie-hundida')
+            swatch.append(dot)
 
             const name = document.createElement('span')
             name.className = chosen
-              ? 'max-w-full truncate texto-cuerpo-chico font-semibold text-texto'
-              : 'max-w-full truncate texto-cuerpo-chico text-texto-secundario'
+              ? 'whitespace-nowrap text-center texto-etiqueta text-texto'
+              : 'whitespace-nowrap text-center texto-cuerpo-chico text-texto-secundario'
             name.textContent = color.name
-            button.append(ring, name)
+            button.append(swatch, name)
             body.append(button)
           }
           return body
@@ -478,7 +491,7 @@ export function initCatalogo(): void {
         for (const range of priceRanges) {
           const selected = draft.precio === range.id
           const button = choiceButton(range.label, 'precio', range.id, selected)
-          button.className = selected ? PILL_ON : PILL_OFF
+          button.className = selected ? PRICE_PILL_ON : PRICE_PILL_OFF
           body.append(button)
         }
         return body
