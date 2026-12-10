@@ -222,6 +222,13 @@ describe('categorías y facetas', () => {
     assert.deepEqual(availablePriceRanges([item({ slug: 'a', name: 'A', price: 100 })]), [])
   })
 
+  it('un rango con el mismo mínimo y máximo muestra un solo precio', () => {
+    const ranges = availablePriceRanges(catalogo)
+    const unico = ranges.find((range) => range.min === 18900 && range.max === 18900)
+    assert.ok(unico)
+    assert.equal(unico.label, formatArs(18900))
+  })
+
   it('cuenta opciones usando los productos y los demás filtros activos', () => {
     const counts = catalogOptionCounts(
       catalogo,

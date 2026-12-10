@@ -206,6 +206,7 @@ export function availableFacets(items: readonly CatalogItem[]): { talles: string
 /**
  * Divide los precios observados en hasta tres grupos contiguos por cuantiles.
  * Los límites nacen de valores reales; no hay escalones de precio de ejemplo.
+ * Si el mínimo y el máximo de un rango coinciden, el texto es un solo precio.
  */
 export function availablePriceRanges(items: readonly CatalogItem[]): CatalogPriceRange[] {
   const prices = [...new Set(items.map((item) => item.price).filter(Number.isFinite))]
@@ -224,11 +225,14 @@ export function availablePriceRanges(items: readonly CatalogItem[]): CatalogPric
     const min = index === 0 ? 0 : group[0]
     const max = index === groupCount - 1 ? null : group[group.length - 1]
     const previousMax = index > 0 ? groups[index - 1][groups[index - 1].length - 1] : null
-    const label = index === 0
-      ? `Hasta ${formatArs(max ?? group[group.length - 1])}`
-      : index === groupCount - 1
-        ? `Más de ${formatArs(previousMax ?? group[0])}`
-        : `${formatArs(min)} a ${formatArs(max ?? group[group.length - 1])}`
+    const upper = max ?? group[group.length - 1]
+    const label = max !== null && min === max
+      ? formatArs(min)
+      : index === 0
+        ? `Hasta ${formatArs(upper)}`
+        : index === groupCount - 1
+          ? `Más de ${formatArs(previousMax ?? group[0])}`
+          : `${formatArs(min)} a ${formatArs(upper)}`
     const id = `${min}-${max === null ? '*' : max}`
     return { id, min, max, label }
   })
