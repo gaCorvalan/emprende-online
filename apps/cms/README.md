@@ -1,6 +1,6 @@
 # Mini Gonzi — CMS
 
-Este proyecto es el CMS de la tienda Mini Gonzi. Corre [Strapi](https://strapi.io) 5.62.0. Ahí cargás productos, categorías, variantes, conjuntos y promociones. La tienda en sí es otra app, en Astro: [`apps/storefront`](../storefront/README.md). Esa app lee esta API; este CMS no la llama.
+Este proyecto es el CMS de la tienda Mini Gonzi. Corre [Strapi](https://strapi.io) 5.66.0. Ahí cargás productos, categorías, variantes, conjuntos y promociones. La tienda en sí es otra app, en Astro: [`apps/storefront`](../storefront/README.md). Esa app lee esta API; este CMS no la llama.
 
 ## Tipos de contenido
 
@@ -13,7 +13,7 @@ Este proyecto es el CMS de la tienda Mini Gonzi. Corre [Strapi](https://strapi.i
 
 ## Qué necesitás
 
-- Node.js 22.19 o más nuevo (hasta 26). El archivo `.nvmrc` pide 22.23.4, igual que la raíz y la tienda. Strapi 5.62 usa undici 8 y no arranca en un Node 22 más viejo.
+- Node.js 22.19 o más nuevo (hasta 26). El archivo `.nvmrc` pide 22.23.4, igual que la raíz y la tienda. Strapi 5.66 usa undici 8 y no arranca en un Node 22 más viejo.
 - npm, el que viene con esa versión de Node.
 
 En local la base es SQLite. No hace falta instalar Postgres ni el driver a mano: `better-sqlite3` 11.3.0 ya está en las dependencias. `pg` queda para producción.
