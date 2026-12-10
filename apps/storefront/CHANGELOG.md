@@ -3,6 +3,7 @@
 ## 2026-12-10
 
 - El build sigue usando la primera foto cuando el CMS devuelve `image` como lista.
+- El filtro iguala a Figma la muestra de color (31 px), el nombre elegido, las pastillas de talle, el precio único, el borde de Limpiar y el ícono de los chips.
 
 ## 2026-12-08
 
