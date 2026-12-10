@@ -22,21 +22,28 @@
 }
 
 /*
+  Fraunces autoalojada (woff2, latin, 600). No usa el CDN de Google.
+  El archivo es el recorte latin de @fontsource/fraunces.
+  Figma: fuente-titulos SemiBold, SOFT 0, WONK 1, 22/28.
+*/
+@font-face {
+  font-family: "Fraunces";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/fraunces/files/fraunces-latin-600-normal.woff2") format("woff2");
+}
+
+/*
   Lo único que cambia por tienda: acento, acento-texto, acento-suave y las fuentes.
   El próximo PR puede setear estas variables en <html> desde la config Tienda del CMS.
   WhatsApp no sigue el acento: queda fijo en el tema, no en estas variables.
-
-  Ejemplo de override (no aplicar):
-    --color-acento: #A3441C;
-    --color-acento-texto: #FFFFFF;
-    --color-acento-suave: #F8ECE6;
-    --font-titulos: "Fraunces", serif;
 */
 :root {
   --color-acento: #1C1A18;
   --color-acento-texto: #FFFFFF;
   --color-acento-suave: #EFEDEA;
-  --font-titulos: "Inter", system-ui, sans-serif;
+  --font-titulos: "Fraunces", serif;
   --font-texto: "Inter", system-ui, sans-serif;
   /* shadow-1 en tarjetas. shadow-2 en el sheet o la barra fija de abajo. */
   --shadow-1: 0 2px 8px 0 rgb(28 26 24 / 0.08);
@@ -117,10 +124,12 @@
   line-height: 28px;
   font-weight: 600;
   letter-spacing: -0.2px;
+  font-variation-settings: "SOFT" 0, "WONK" 1, "opsz" 22;
 }
 
+/* Mobile/Subtítulo en Figma usa Inter. El título de pantalla usa Fraunces. */
 @utility texto-subtitulo {
-  font-family: var(--font-titulos);
+  font-family: var(--font-texto);
   font-size: 17px;
   line-height: 24px;
   font-weight: 600;
@@ -206,23 +215,13 @@
     outline-offset: 2px;
   }
 
-  /* La cruz del buscador nativo sale azul. Se pinta con texto-secundario. */
-  [data-buscar]::-webkit-search-cancel-button {
+  /* La X del buscador es un botón propio. La cruz nativa de type=search se oculta. */
+  [data-buscar]::-webkit-search-cancel-button,
+  [data-buscar]::-webkit-search-decoration,
+  [data-buscar]::-webkit-search-results-button {
     -webkit-appearance: none;
     appearance: none;
-    height: 16px;
-    width: 16px;
-    margin-inline-end: 4px;
-    cursor: pointer;
-    background-color: var(--color-texto-secundario);
-    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4.8 11.2 12M11.2 4.8 4 12' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 4.8 11.2 12M11.2 4.8 4 12' stroke='%23000' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E");
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    -webkit-mask-size: contain;
-    mask-size: contain;
+    display: none;
   }
 }
 

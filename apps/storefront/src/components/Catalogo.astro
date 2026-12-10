@@ -47,9 +47,12 @@ const datosJson = JSON.stringify({
 >
   <form role="search" data-buscar-form>
     <label for="buscar-prendas" class="sr-only">Buscar prendas</label>
-    <div class="relative">
+    <div
+      data-buscar-caja
+      class="flex h-12 items-center gap-2 rounded-medio bg-superficie-hundida pl-3 pr-3"
+    >
       <img
-        class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-texto-secundario"
+        class="pointer-events-none shrink-0"
         src="/filtro-v2/buscar.svg"
         alt=""
         width="20"
@@ -64,8 +67,17 @@ const datosJson = JSON.stringify({
         autocomplete="off"
         autocapitalize="off"
         data-buscar
-        class="h-12 w-full rounded-medio border-0 bg-superficie-hundida pl-10 pr-10 text-texto placeholder:text-texto-secundario"
+        class="min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-texto placeholder:text-texto-secundario"
       />
+      <button
+        type="button"
+        data-buscar-borrar
+        class="inline-flex size-11 shrink-0 items-center justify-center border-0 bg-transparent p-0"
+        aria-label="Borrar búsqueda"
+        hidden
+      >
+        <img src="/filtro-v2/borrar.svg" alt="" width="16" height="16" aria-hidden="true" />
+      </button>
     </div>
   </form>
 

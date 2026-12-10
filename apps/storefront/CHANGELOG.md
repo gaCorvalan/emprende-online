@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- El buscador con texto muestra el borde y la X para borrar, y los títulos del catálogo usan Fraunces.
+
 ## 2026-12-08
 
 - CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
