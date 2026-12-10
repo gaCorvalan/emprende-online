@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-10
+
+- El build sigue usando la primera foto cuando el CMS devuelve `image` como lista.
+
 ## 2026-12-08
 
 - CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
