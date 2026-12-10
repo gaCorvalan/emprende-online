@@ -70,7 +70,7 @@ Revisión de solo lectura: un agente en la nube leyó los nodos de Figma con el 
 
 **Alta**
 
-- Carrusel pendiente: no hay carrusel de fotos en la tarjeta. El CMS tiene un solo campo `image`.
+- Carrusel pendiente: no hay carrusel de fotos en la tarjeta. El 10/12/2026 el campo `image` del CMS pasó a media múltiple; la tarjeta sigue mostrando la primera foto.
 
 **Media**
 
