@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- `image` del producto pasa a media múltiple y conserva las fotos ya cargadas. El seed deja 4 en el body de algodón, 2 en el gorrito y 1 en el body bordado; la manta sigue sin foto.
 - CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
 - Hay CI en GitHub Actions: npm ci y npm run build.
 - Quedó el registro de decisiones de la tarjeta v2 y el filtro v2 en `docs/DECISIONES-DISENO.md`, para leerlo antes de tocar un componente.

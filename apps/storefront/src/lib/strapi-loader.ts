@@ -45,22 +45,37 @@ export function absoluteMediaUrl(url: string, strapiUrl: string): string {
   return url
 }
 
+/**
+ * El CMS devuelve `image` como objeto (una foto) o como lista (varias).
+ * Esta tienda todavía muestra una sola: la primera. Una lista vacía es sin foto.
+ */
+function firstImage(value: unknown): Record<string, unknown> | null {
+  const candidate = Array.isArray(value) ? value[0] : value
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) return null
+  return candidate as Record<string, unknown>
+}
+
 function prefixRelativeMedia(entry: Record<string, unknown>, strapiUrl: string) {
-  const image = entry.image
-  if (!image || typeof image !== 'object') return
-  const media = image as Record<string, unknown>
+  if (!('image' in entry)) return
+  const media = firstImage(entry.image)
+  if (!media) {
+    entry.image = null
+    return
+  }
   if (typeof media.url === 'string') {
     media.url = absoluteMediaUrl(media.url, strapiUrl)
   }
   const formats = media.formats
-  if (!formats || typeof formats !== 'object') return
-  for (const format of Object.values(formats as Record<string, unknown>)) {
-    if (!format || typeof format !== 'object') continue
-    const file = format as Record<string, unknown>
-    if (typeof file.url === 'string') {
-      file.url = absoluteMediaUrl(file.url, strapiUrl)
+  if (formats && typeof formats === 'object') {
+    for (const format of Object.values(formats as Record<string, unknown>)) {
+      if (!format || typeof format !== 'object') continue
+      const file = format as Record<string, unknown>
+      if (typeof file.url === 'string') {
+        file.url = absoluteMediaUrl(file.url, strapiUrl)
+      }
     }
   }
+  entry.image = media
 }
 
 export function strapiBaseUrl(): string {

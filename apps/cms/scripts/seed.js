@@ -51,7 +51,12 @@ const PRODUCTS = [
     active: true,
     pieza_unica: false,
     categories: ['bodies', 'accesorios'],
-    image: 'body-de-algodon.png',
+    image: [
+      'body-de-algodon.png',
+      'body-de-algodon-2.png',
+      'body-de-algodon-3.png',
+      'body-de-algodon-4.png',
+    ],
     variants: [
       { size: '0-3 m', color: 'Crudo', color_hex: '#F4E1C1', stock_quantity: 4 },
       { size: '3-6 m', color: 'Rosa viejo', color_hex: '#C47A8A', stock_quantity: 1, price: 19900 },
@@ -68,7 +73,7 @@ const PRODUCTS = [
     active: true,
     pieza_unica: false,
     categories: ['accesorios'],
-    image: 'gorrito.png',
+    image: ['gorrito.png', 'gorrito-2.png'],
     variants: [
       { size: 'Talle único', color: 'Natural', color_hex: '#E6D5C3', stock_quantity: 5 },
     ],
@@ -97,7 +102,7 @@ const PRODUCTS = [
     active: true,
     pieza_unica: true,
     categories: ['bodies'],
-    image: null,
+    image: ['body-bordado.png'],
     variants: [
       { size: '3-6 m', color: 'Verde salvia', color_hex: '#8FA58B', stock_quantity: 1 },
     ],
@@ -489,8 +494,17 @@ async function main() {
           }),
         },
       };
-      if (product.image) {
-        data.image = await uploadPlaceholder(root, token, product.image);
+      const filenames = Array.isArray(product.image)
+        ? product.image
+        : product.image
+          ? [product.image]
+          : [];
+      if (filenames.length > 0) {
+        const ids = [];
+        for (const filename of filenames) {
+          ids.push(await uploadPlaceholder(root, token, filename));
+        }
+        data.image = ids;
       }
       documentId = await publishNew(root, token, 'api::product.product', data);
       console.log(`Producto ${product.slug}: creado.`);
