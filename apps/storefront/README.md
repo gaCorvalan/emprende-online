@@ -86,13 +86,13 @@ SITE_URL=https://minigonzi.com.ar npm run build
 
 ## Qué anda hoy
 
-- El inicio es el catálogo: grilla de dos columnas, nombre, precio y etiqueta de stock (pieza única, última unidad o sin stock). Si hay más de 24 prendas, sigue en `/pagina/2`. Arriba se puede buscar por nombre. «Filtrar y ordenar» abre categoría, talle, color, precio, solo con stock y orden. La elección queda en la URL: `q`, `categoria`, `talle`, `color`, `precio`, `stock=1` y `orden`.
+- El inicio es el catálogo: grilla de dos columnas, nombre, precio y etiqueta de stock (pieza única, última unidad o sin stock). Si la prenda tiene más de una foto, la tarjeta las recorre con el dedo y muestra puntitos y un contador. Si hay más de 24 prendas, sigue en `/pagina/2`. Arriba se puede buscar por nombre. «Filtrar y ordenar» abre categoría, talle, color, precio, solo con stock y orden. La elección queda en la URL: `q`, `categoria`, `talle`, `color`, `precio`, `stock=1` y `orden`.
 - Cada producto tiene su ficha en `/productos/[slug]`: foto, precio, talle, color y cantidad. «Agregar al carrito» guarda el pedido en el navegador y deja un aviso, sin salir de la ficha. También hay datos para buscadores (JSON-LD).
 - Si un producto no tiene imagen, la tarjeta y la ficha muestran un recuadro plano, sin letra. No se publica `og:image` vacío ni un `img` sin `src`.
 - El build baja productos, categorías y la Tienda.
 - El encabezado muestra el nombre de la Tienda y el carrito, con la cantidad de prendas. El texto de envío de la ficha y de `/carrito` sale de la Tienda (por defecto, «A coordinar»).
 - `/carrito` lista el pedido, deja cambiar cantidades y quitar. Si hay más de una unidad, el precio grande es el subtotal de la línea y abajo dice cuánto sale cada una. «Pedir por WhatsApp» abre el mensaje con el número de la Tienda (el del tipo único en el CMS, no uno del repo). Si ese número está vacío o no es válido, el botón queda deshabilitado. El carrito no se vacía al abrir WhatsApp. El stock del carrito es el de la variante al agregarla; no se vuelve a consultar.
-- `npm test` corre 82 pruebas. Cubren el stock, el precio en pesos (`src/lib/stock.ts`), la búsqueda y los filtros (`src/lib/filters.ts`), la ficha (`src/lib/prenda.ts`), el carrito (`src/lib/carrito.ts`) y el mensaje de WhatsApp (`src/lib/whatsapp.ts`).
+- `npm test` corre 91 pruebas. Cubren el stock, el precio en pesos (`src/lib/stock.ts`), la búsqueda y los filtros (`src/lib/filters.ts`), la ficha (`src/lib/prenda.ts`), el carrito (`src/lib/carrito.ts`), el mensaje de WhatsApp (`src/lib/whatsapp.ts`), las fotos que baja el build (`src/lib/strapi-loader.ts`) y el carrusel de la tarjeta (`src/lib/carrusel.ts`).
 
 ## Qué falta
 

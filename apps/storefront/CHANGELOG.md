@@ -2,6 +2,7 @@
 
 ## 2026-12-10
 
+- La tarjeta recorre las fotos del producto, con puntitos y contador, y el build guarda la lista completa.
 - El buscador con texto muestra el borde y la X para borrar, y los títulos del catálogo usan Fraunces.
 - El build sigue usando la primera foto cuando el CMS devuelve `image` como lista.
 - El filtro iguala a Figma la muestra de color (31 px), el nombre elegido, las pastillas de talle, el precio único, el borde de Limpiar y el ícono de los chips.

@@ -34,10 +34,11 @@ El HTML ya trae el catálogo. Estas funciones no vuelven a pedir nada:
 | `src/lib/filters.ts` | Búsqueda y filtros. La elección queda en la URL: `q`, `categoria`, `talle`, `color`, `precio`, `stock=1` y `orden`. |
 | `src/lib/carrito.ts` | Carrito en `localStorage`, clave `carrito:v1`. El tope de cada línea es el stock de la variante al agregarla. |
 | `src/lib/whatsapp.ts` | Texto del pedido (subtotal por línea) y el link `wa.me`. No vacía el carrito. |
+| `src/lib/carrusel.ts` | Índice, contador y etiqueta de las fotos de la tarjeta. Con una foto o ninguna no hay indicadores. |
 
 El número de WhatsApp no está en este repo. Se carga en el CMS, en el tipo único Tienda.
 
-`npm test` corre 82 pruebas de esas reglas, en `src/lib/*.test.ts`.
+`npm test` corre 91 pruebas de esas reglas, en `src/lib/*.test.ts`.
 
 ## Para ver un cambio del CMS
 
