@@ -16,10 +16,10 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.62.0",
-    "@strapi/plugin-users-permissions": "5.62.0",
-    "@strapi/provider-upload-cloudinary": "5.62.0",
-    "@strapi/strapi": "5.62.0",
+    "@strapi/plugin-cloud": "5.66.0",
+    "@strapi/plugin-users-permissions": "5.66.0",
+    "@strapi/provider-upload-cloudinary": "5.66.0",
+    "@strapi/strapi": "5.66.0",
     "better-sqlite3": "11.3.0",
     "pg": "8.8.0",
     "react": "^18.0.0",
@@ -32,6 +32,18 @@
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@strapi/core": {
+      "@modelcontextprotocol/node": "2.1.2"
+    },
+    "@hono/node-server": "2.1.11",
+    "@strapi/cloud-cli": {
+      "minimatch": "11.0.12"
+    },
+    "glob@13.0.7": {
+      "minimatch": "11.0.12"
+    }
   },
   "engines": {
     "node": ">=22.19.0 <=26.x.x",

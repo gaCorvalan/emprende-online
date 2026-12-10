@@ -2,6 +2,7 @@
 
 ## Sin publicar
 
+- Strapi pasa de 5.62.0 a 5.66.0 y `npm audit` del CMS baja de 54 avisos (20 moderados, 33 altos, 1 crítico en `cross-spawn` 7.0.6) a 30 (15 moderados, 15 altos).
 - `image` del producto pasa a media múltiple y conserva las fotos ya cargadas. El seed deja 4 en el body de algodón, 2 en el gorrito y 1 en el body bordado; la manta sigue sin foto.
 - CI corre `scripts/verify.sh --skip-screens` en cada pull request y en cada push a main.
 - Hay CI en GitHub Actions: npm ci y npm run build.
